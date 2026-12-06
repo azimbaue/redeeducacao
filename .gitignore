@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.npm*-cache/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vercel/
+mcp_config.json
+DEPLOY_READY/
+redeeducacao-checkpoint.tar.gz
+debug.log
+hero2.png
+site
