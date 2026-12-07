@@ -1,4 +1,5 @@
 import { getCatalog, getSettings } from "@/lib/catalog";
+import { supabaseKey, supabaseUrl } from "@/lib/supabase-config";
 import { httpsUrl, whatsapp } from "@/lib/shared";
 import { Action } from "@/components/ui/button";
 import { LeadForm } from "@/components/forms/lead";
@@ -11,7 +12,7 @@ export default async function Enrollment({searchParams}: {searchParams:Promise<{
   const checkout = httpsUrl(settings.checkout_url);
   const methods = settings.payment_methods.split(",").map((method) => method.trim()).filter((method) => ["PIX","Boleto","Cartão de crédito","Checkout externo"].includes(method));
   const useCheckout = Boolean(checkout && methods.includes("Checkout externo") && !course?.requires_guardian);
-  const leadEnabled = Boolean(!course?.requires_guardian && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && process.env.LEAD_RATE_LIMIT_SECRET && process.env.SUPABASE_SERVICE_ROLE_KEY && settings.privacy_text);
+  const leadEnabled = Boolean(!course?.requires_guardian && supabaseUrl && supabaseKey && process.env.LEAD_RATE_LIMIT_SECRET && process.env.SUPABASE_SERVICE_ROLE_KEY && settings.privacy_text);
   return <><Subpage title="Quero me matricular" subtitle={course?.title || "Converse com a Rede Educação sobre sua próxima formação."}/>
     <div className="wrap section two-cols"><section className="panel"><h2>Inicie sua matrícula</h2>
     <p>{useCheckout ? "Acesse o checkout para conferir os detalhes da matrícula." : "Nossa equipe confirma a disponibilidade, as condições comerciais e os próximos passos."}</p>

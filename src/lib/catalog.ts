@@ -2,9 +2,9 @@ import { categories, httpsUrl, type Category, type Course } from "./shared";
 import { createClient } from "@supabase/supabase-js";
 import { courseCover } from "./course-covers";
 import { withCourseContent } from "./course-content";
+import { supabaseKey, supabaseUrl } from "./supabase-config";
 
-export const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-export const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+export { supabaseUrl } from "./supabase-config";
 export const internalMetricsConfigured = Boolean(supabaseUrl && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.LEAD_RATE_LIMIT_SECRET);
 export function publicDb() {
   return supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey, {

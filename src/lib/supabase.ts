@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { supabaseKey, supabaseUrl } from "./catalog";
+import { supabaseKey, supabaseUrl } from "./supabase-config";
 export async function sessionDb() {
   if (!supabaseUrl || !supabaseKey) return null;
   const jar = await cookies();

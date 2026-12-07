@@ -1,10 +1,11 @@
 import { getSettings, internalMetricsConfigured } from "@/lib/catalog";
 import { getAdmin } from "@/lib/supabase";
+import { supabaseKey, supabaseUrl } from "@/lib/supabase-config";
 import { signIn } from "./actions";
 export default async function AdminHome({searchParams}:{searchParams:Promise<{login?:string}>}) {
   const admin = await getAdmin();
   if (!admin) return <section className="section prose"><h2>Acesso administrativo</h2>
-    {process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? <form action={signIn} className="form">
+    {supabaseUrl && supabaseKey ? <form action={signIn} className="form">
       <label>E-mail<input name="email" type="email" autoComplete="username" required/></label><label>Senha<input name="password" type="password" autoComplete="current-password" required/></label>
       {(await searchParams).login && <p role="alert" className="error">Confira as credenciais de acesso.</p>}<button className="button button-primary">Entrar</button>
     </form> : <p>Configure o Supabase para habilitar o acesso administrativo.</p>}</section>;

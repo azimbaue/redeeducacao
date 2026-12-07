@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getSettings } from "@/lib/catalog";
+import { supabaseKey, supabaseUrl } from "@/lib/supabase-config";
 import { about, steps, whatsapp } from "@/lib/shared";
 import { Subpage, pageMetadata } from "@/components/layout/subpage";
 import { Action } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export default async function Institutional({params}:Props) {
   if (!Object.hasOwn(titles,pagina)) notFound();
   const settings = await getSettings();
   const wa = whatsapp(settings.whatsapp);
-  const leadEnabled = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && process.env.LEAD_RATE_LIMIT_SECRET && process.env.SUPABASE_SERVICE_ROLE_KEY && settings.privacy_text);
+  const leadEnabled = Boolean(supabaseUrl && supabaseKey && process.env.LEAD_RATE_LIMIT_SECRET && process.env.SUPABASE_SERVICE_ROLE_KEY && settings.privacy_text);
   return <><Subpage title={titles[pagina]}/><article className="wrap section prose">
     {pagina === "sobre" && <><p>{settings.institutional_text || about}</p><p>São Luís, Maranhão · Atendimento nacional</p><strong>Conectando conhecimento, construindo futuros.</strong></>}
     {pagina === "como-funciona" && <><ol className="steps">{steps.map((step,index) => <li key={step}><span>{index+1}</span>{step}</li>)}</ol><Action href="/cursos">Conheça os cursos</Action></>}
