@@ -1,8 +1,0 @@
-# Segurança e privacidade
-A função owner gerencia conteúdo, configurações, leads e auditoria. Editor gerencia o catálogo, promoções, perguntas e depoimentos. Support gerencia leads e matrículas. Supabase Auth e RLS validam o acesso no servidor e no banco. Use senhas fortes e configure as políticas da instância antes da abertura operacional.
-
-O registro de leads exige origem adequada e JSON validado, usa campo de detecção de preenchimento automático e limita envios por telefone pseudonimizado. A política configurada é registrada pelo hash do texto vigente. Um proprietário pode corrigir ou excluir contatos pelo painel. A exclusão remove o consentimento vinculado e desvincula o registro de matrícula. Configure retenção e backups operacionais conforme os processos aprovados e teste a restauração.
-
-O site local recebe as credenciais por variáveis de ambiente. Configure HTTPS no provedor. Cookies opcionais dependem de aceite e a preferência pode ser alterada. Os indicadores internos agregam visualizações, manifestações de interesse e cliques para WhatsApp. Usam um identificador aleatório por sessão e guardam chaves de deduplicação por uma janela curta. Revise as tags do GTM no ambiente de teste. Cadastre textos legais e valide o processo comercial de cursos para menores antes de ofertá-los. Quando o curso exige um responsável, marque essa condição no painel. A página de matrícula orienta o atendimento pelo WhatsApp e o banco rejeita o registro direto de leads vinculados a esse curso. A equipe verifica a autorização pelo processo adotado pela instituição.
-
-O checkout externo recebe a interação. O site não coleta dados de cartão. A validação de webhook depende do gateway escolhido.
