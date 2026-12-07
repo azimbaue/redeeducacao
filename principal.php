@@ -118,7 +118,7 @@
             <?php if (isset($curso['minimum_age'])): ?><p>Idade mínima de <?= e($curso['minimum_age']) ?> anos</p><?php endif; ?>
             <?php if (!empty($curso['requires_guardian'])): ?><p>A matrícula exige atendimento com o responsável.</p><?php endif; ?>
             <?php if (preco($curso) !== null): ?><p><strong>R$ <?= number_format(preco($curso) / 100, 2, ',', '.') ?></strong></p><?php endif; ?>
-            <div class="actions"><?php botao(caminho('/matricula?curso=' . rawurlencode($curso['slug'])), 'Quero me matricular'); ?></div>
+            <div class="actions"><?php botao(whatsapp($config, $curso), 'Quero me matricular'); ?></div>
         </aside>
     </div>
 <?php elseif ($view === 'matricula'): ?>
@@ -132,7 +132,7 @@
         <p>Fale com a nossa equipe para confirmar a oferta, os valores e as condições de matrícula.</p>
         <?php if (!empty($curso['requires_guardian'])): ?><p>A matrícula exige atendimento com o responsável.</p><?php endif; ?>
         <div class="actions">
-            <?php botao(whatsapp($config, $curso['title'] ?? ''), 'Falar pelo WhatsApp'); ?>
+            <?php botao(whatsapp($config, $curso), 'Falar pelo WhatsApp'); ?>
             <?php if ($ofereceCheckout) botao($checkout, 'Acessar pagamento', 'outline'); ?>
             <?php botao(caminho('/cursos'), 'Ver cursos', 'outline'); ?>
         </div>

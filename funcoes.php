@@ -28,11 +28,28 @@ function imagem($value): string
     return urlHttps($value);
 }
 
-function whatsapp(array $config, string $curso = ''): string
+function whatsapp(array $config, ?array $curso = null): string
 {
-    $texto = $curso === ''
-        ? 'Olá! Vim pelo site da Rede Educação e gostaria de conhecer os cursos profissionalizantes disponíveis, valores e condições de matrícula.'
-        : "Olá, equipe Rede Educação! Tenho interesse no curso de {$curso}. Gostaria de receber informações sobre valores, formas de pagamento e matrícula.";
+    $texto = 'Olá! Vim pelo site da Rede Educação e gostaria de conhecer os cursos profissionalizantes disponíveis, valores e condições de matrícula.';
+    if ($curso !== null) {
+        $detalhes = [
+            'Curso' => $curso['title'],
+            'Referência' => $curso['slug'],
+            'Versão' => $curso['version'] ?? '',
+            'Carga horária' => duracao($curso['duration_minutes'] ?? 0),
+        ];
+        $site = urlHttps($config['site_url']);
+        if ($site !== '') {
+            $detalhes['Página do curso'] = rtrim($site, '/') . '/cursos/' . $curso['slug'];
+        }
+        $linhas = ['Olá, equipe Rede Educação! Quero me matricular neste curso:', ''];
+        foreach ($detalhes as $rotulo => $valor) {
+            if ($valor !== '') {
+                $linhas[] = "{$rotulo}: {$valor}";
+            }
+        }
+        $texto = implode("\n", $linhas);
+    }
     return 'https://wa.me/' . preg_replace('/\D/', '', $config['whatsapp']) . '?text=' . rawurlencode($texto);
 }
 
